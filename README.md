@@ -1,80 +1,112 @@
-# Nyaya Mitra
+⚖️ Nyaya Mitra – Legal Awareness & Lawyer Discovery Platform
 
-A Streamlit + SQLite starter project for legal awareness and lawyer discovery.
+Nyaya Mitra is a Python-based web application designed to improve legal awareness and help citizens discover lawyers through a simple and accessible interface.
 
-## Features
+The project uses Streamlit and SQLite to provide user registration, lawyer discovery, profile management and an optional AI-powered legal-awareness assistant.
 
-- Citizen and lawyer registration/login
-- Administrator account bootstrapped from environment variables
-- Passwords stored using salted PBKDF2-HMAC (not plain text)
-- Lawyer profile submission and administrator approval
-- Public search of approved lawyer profiles by State, District, Tehsil and specialization
-- Optional Gemini-powered legal-awareness assistant
-- Language selector for the interface and AI response language
-- SQLite database created automatically on first run
+🚀 Key Features
 
-## Requirements
+- Citizen Module: Registration, login and access to legal guidance.
+- Lawyer Module: Lawyer registration and profile submission.
+- Admin Module: Administrator account and lawyer profile approval.
+- Lawyer Discovery: Search approved lawyers by State, District, Tehsil and specialization.
+- AI Assistant: Optional Gemini-powered legal-awareness assistant.
+- Language Support: Language selection for the interface and AI responses.
+- Database: Automatic SQLite database initialization.
 
-- Python 3.10 or newer
-- Internet connection only if you want to use the optional Gemini assistant
+🛠️ Technology Stack
 
-## Setup on Windows
+Technology| Purpose
+Python| Backend programming
+Streamlit| Web application interface
+SQLite| Database management
+Pandas| Data handling
+Gemini API| Optional AI assistant
+Git & GitHub| Version control
 
-1. Extract the ZIP.
-2. Open the project folder in VS Code or Command Prompt.
-3. Create and activate a virtual environment:
+📁 Project Structure
 
-   ```powershell
-   py -m venv .venv
-   .\.venv\Scripts\activate
-   ```
+Nyaya-Mitra/
+│
+├── app.py
+├── auth.py
+├── database.py
+├── ai_chat.py
+├── requirements.txt
+├── README.md
+├── LICENSE.txt
+└── .gitignore
 
-4. Install dependencies:
+⚙️ Installation & Setup
 
-   ```powershell
-   python -m pip install --upgrade pip
-   pip install -r requirements.txt
-   ```
+1. Clone the repository
 
-5. Set administrator credentials in the same terminal before starting Streamlit:
+git clone https://github.com/lakshyasharma1135-a11y/Nyaya-Mitra.git
+cd Nyaya-Mitra
 
-   ```powershell
-   $env:NYAYA_ADMIN_EMAIL="admin@example.com"
-   $env:NYAYA_ADMIN_PASSWORD="Choose-A-Strong-Password-123"
-   $env:NYAYA_ADMIN_NAME="Nyaya Mitra Admin"
-   ```
+2. Create a virtual environment
 
-6. Start the app:
+python -m venv .venv
 
-   ```powershell
-   streamlit run app.py
-   ```
+3. Activate the environment (Windows)
 
-The administrator account is created on first launch if the email does not already exist. Keep the admin password private. If you change it in the terminal after the account has been created, that alone will not update the existing database account.
+.venv\Scripts\activate
 
-## Optional Gemini AI setup
+4. Install dependencies
 
-1. Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml`.
-2. Replace the placeholder with your own Gemini API key.
-3. Restart Streamlit.
+python -m pip install --upgrade pip
+pip install -r requirements.txt
 
-Do not share the key or commit `secrets.toml` to GitHub. The AI feature is optional; the rest of the app works without it.
+5. Configure administrator credentials
 
-## Default workflow
+Run these commands in PowerShell before starting the application:
 
-- Register a Citizen account to search approved lawyer profiles and use the legal-awareness assistant.
-- Register a Lawyer account, complete the profile, and wait for administrator review.
-- Sign in with the administrator credentials configured above to approve or reject lawyer profiles.
+$env:NYAYA_ADMIN_EMAIL="your-admin-email"
+$env:NYAYA_ADMIN_PASSWORD="your-strong-password"
+$env:NYAYA_ADMIN_NAME="Nyaya Mitra Admin"
 
-## Important limitations
+Use your own credentials. Never publish passwords or API keys.
 
-- This is a learning/demo starter project, not a production legal-services platform.
-- Lawyer details are user-submitted and must be independently verified. Approval in this app is not proof of professional standing.
-- No payment gateway is integrated. The project does not collect payments or claim revenue.
-- Add HTTPS, rate limiting, account recovery, audit logs, privacy notices, secure deployment secrets, backups, and a security review before public deployment.
-- Do not store sensitive case documents or personal legal details in this starter app.
-- AI responses are informational only and may be incomplete or outdated. They are not legal advice.
+6. Run the application
 
-## Database
+streamlit run app.py
 
-SQLite database file `nyaya_mitra.db` is created in the project folder at first launch. Back it up safely. It is excluded from Git by `.gitignore`.
+The application will open in your browser.
+
+🔐 Security
+
+- Passwords are stored using salted PBKDF2-HMAC hashing.
+- Administrator credentials are configured through environment variables.
+- Keep passwords and API keys private.
+- Local database files should not be committed to the public repository.
+
+🎯 Project Objectives
+
+- Improve public awareness of legal services.
+- Make lawyer discovery easier for citizens.
+- Provide a simple digital platform for lawyer registration and approval.
+- Explore the use of AI in legal awareness.
+
+🔮 Future Enhancements
+
+- Cloud deployment.
+- Improved user dashboard.
+- Advanced lawyer search.
+- More language support.
+- Enhanced AI assistance.
+- Automated testing and CI/CD integration.
+
+👨‍💻 Developer
+
+Lakshya Sharma
+
+MCA Student | Aspiring Cloud & DevOps Engineer
+
+- GitHub: https://github.com/lakshyasharma1135-a11y
+- LinkedIn: https://www.linkedin.com/in/lakshya-sharma-384b15423/
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository.
+
+Built with Python, Streamlit and SQLite.
